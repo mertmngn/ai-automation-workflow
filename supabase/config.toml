@@ -1,0 +1,33 @@
+project_id = "vulq"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "https://app.vulq.com"
+additional_redirect_urls = ["capacitor://localhost", "https://localhost"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+template = "VULQ doğrulama kodun: {{ .Code }}"
+
+[auth.sms.twilio]
+enabled = true
+account_sid = "env(TWILIO_ACCOUNT_SID)"
+message_service_sid = "env(TWILIO_VERIFY_SERVICE_SID)"
+auth_token = "env(TWILIO_AUTH_TOKEN)"
+
+[functions.notify-corridor-merchants]
+verify_jwt = true

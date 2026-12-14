@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  html {
+    background-color: #0a0a0a;
+    color: #f5f6f8;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    background-color: #0b0c0e;
+    color: #f5f6f8;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Native iOS / Android Safe-Area Inset Helpers */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 28px);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.top-safe {
+  top: env(safe-area-inset-top, 0px);
+}
+
+.bottom-safe {
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Native Barcode Scanner Transparency State (Capacitor Community Barcode Scanner) */
+body.vulq-scanner-active,
+body.vulq-scanner-active #root {
+  background: transparent !important;
+  visibility: hidden;
+}
+
+body.vulq-scanner-active .vulq-scanner-overlay {
+  visibility: visible !important;
+}
+
+/* Dark Leaflet map styling using API-key-free OpenStreetMap tiles with carbon dark filter */
+.leaflet-container {
+  background: #0d1014 !important;
+  font-family: var(--font-sans) !important;
+  outline: none;
+}
+
+.vrox-dark-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(94%) grayscale(28%);
+}
+
+.leaflet-popup-content-wrapper {
+  background: #14171c !important;
+  color: #f5f6f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7) !important;
+}
+
+.leaflet-popup-tip {
+  background: #14171c !important;
+}
+
+.leaflet-popup-close-button {
+  color: #a1a8b3 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 12, 14, 0.75) !important;
+  color: #717884 !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #a1a8b3 !important;
+}
+
+/* Leaflet Android WebView Fix */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 320px;
+  background: #0b0c0e !important;
+  z-index: 1;
+}
+.vrox-dark-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+/* Dark Select & Clean Mobile Cards */
+select, option {
+  background-color: #141619 !important;
+  color: #F5F6F8 !important;
+}

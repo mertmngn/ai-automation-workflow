@@ -1,0 +1,6 @@
+{
+  "name": "MotoRota",
+  "description": "Motosiklet sürücüleri için 3D garaj, aynı motoru sürenlerle sosyal keşif, gizli rota planlama ve canlı GPS navigasyon uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
